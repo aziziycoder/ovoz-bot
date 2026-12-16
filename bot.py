@@ -27,7 +27,8 @@ def main() -> None:
 
     logger.info("Bot ishga tushdi! Adminlar: %s", sorted(config.ADMIN_IDS))
     try:
-        bot.infinity_polling(timeout=30, long_polling_timeout=30, skip_pending=True)
+        bot.delete_webhook(drop_pending_updates=True)
+        bot.infinity_polling(timeout=30, long_polling_timeout=30)
     except KeyboardInterrupt:
         logger.info("Bot to'xtatildi.")
     finally:
